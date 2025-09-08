@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe 5x5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 60px);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            background-color: #fff;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .box:hover:not(:disabled) {
+            background-color: #e0f7fa;
+            transform: scale(1.05);
+        }
+
+        .box:disabled {
+            background-color: #f9f9f9;
+            color: #999;
+            cursor: default;
+        }
+
+        #reset-btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        #reset-btn:hover {
+            background: #0056b3;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        @media (max-width: 400px) {
+            .grid {
+                grid-template-columns: repeat(5, 50px);
+                gap: 8px;
+            }
+
+            .box {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body id="img">
+    <h2>5x5 Tic-Tac-Toe Game</h2>
+    <div class="grid">
+        <!-- 25 Boxes -->
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+    </div>
+
+    <button id="reset-btn"> Reset Game 🔄</button>
+    <p id="msg"></p>
+
+    <script>
+        let boxes = document.querySelectorAll('.box');
+        let resetbt = document.getElementById('reset-btn');
+        let msg = document.getElementById('msg');
+        let img = document.getElementById('img');
+
+        let turnO = true;
+
+        const winpattern = [
+            [0, 1, 2, 3, 4],
+            [0, 5, 10, 15, 20],
+            [0, 6, 12, 18, 24],
+            [1, 6, 11, 16, 21],
+            [2, 7, 12, 17, 22],
+            [3, 8, 13, 18, 23],
+            [4, 8, 12, 16, 20],
+            [4, 9, 14, 19, 24],
+            [5, 6, 7, 8, 9],
+            [10, 11, 12, 13, 14],
+            [15, 16, 17, 18, 19],
+            [20, 21, 22, 23, 24],
+        ];
+
+        boxes.forEach((box) => {
+            box.addEventListener('click', () => {
+                if (box.innerText !== "") return;
+                if (turnO) {
+                    box.innerText = "O";
+                    turnO = false;
+                } else {
+                    box.innerText = "X";
+                    turnO = true;
+                }
+
+                box.disabled = true;
+                checkWinner();
+            });
+        });
+
+        const checkWinner = () => {
+            for (const pattern of winpattern) {
+                let val1 = boxes[pattern[0]].innerText;
+                let val2 = boxes[pattern[1]].innerText;
+                let val3 = boxes[pattern[2]].innerText;
+                let val4 = boxes[pattern[3]].innerText;
+                let val5 = boxes[pattern[4]].innerText;
+
+                if (val1 !== "" && val2 !== "" && val3 !== "" && val4 !== "" && val5 !== "") {
+                    if (val1 === val2 && val2 === val3 && val3 === val4 && val4 === val5) {
+                        msg.innerText = `Congratulations ${val1} won 🙂`;
+                        img.style.cssText = `
+                            background-image: url('./img/1000_F_1279300504_BCnlr2YTqCko1HhFSdAZzIsGPRQ9g98k.jpg');
+                            background-size: cover;         
+                            background-repeat: no-repeat;
+                            background-position: center;
+                        `;
+                        disabledboxes();
+                        return;
+                    }
+                }
+            }
+        };
+
+
+        const disabledboxes = () => {
+            for (const box of boxes) {
+                box.disabled = true;
+            }
+        };
+
+        resetbt.addEventListener('click', () => {
+            for (const box of boxes) {
+                box.innerText = "";
+                box.disabled = false;
+            }
+            turnO = true;
+            msg.innerText = "";
+            img.style = ""
+        });
+    </script>
+</body>
+
+</html>

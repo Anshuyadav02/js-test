@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud-5</title>
+</head>
+
+<body>
+    <label for="fname">First Name</label>
+    <input type="text" id="fname" placeholder="-----">
+    <label for="lname">Last Name</label>
+    <input type="text" id="lname" placeholder="-----">
+    <label for="age">Age</label>
+    <input type="number" id="age" placeholder="-----">
+    <label for="gender">gender</label>
+    <select name="" id="gender">
+        <option value="">sclect-gender</option>
+        <option value="male">Male</option>
+        <option value="Female">female</option>
+        <option value="orther">orther</option>
+    </select>
+    <button id="btn">submit</button>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>First</th>
+                    <th>Last</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="output"></tbody>
+        </table>
+    </div>
+
+    <script>
+        let fname = document.getElementById('fname');
+        let lname = document.getElementById('lname');
+        let age = document.getElementById('age');
+        let gender = document.getElementById('gender');
+        let btn = document.getElementById('btn');
+        let output = document.getElementById('output');
+
+        let data = []
+        let Edite = -1;
+
+        btn.addEventListener('click', function () {
+            let obj = {
+                fname: fname.value.trim(),
+                lname: lname.value.trim(),
+                age: age.value.trim(),
+                gender: gender.value,
+            }
+            console.log(obj);
+
+            if (Edite === -1) {
+                data.push(obj);
+            } else {
+                data[Edite] = obj;
+                Edite = -1;
+                btn.innerText = 'submit';
+            }
+
+            fname.value = lname.value = age.value = gender.value = '';
+
+            table()
+        })
+
+        function table() {
+            output.innerHTML = '';
+            data.forEach((item, index) => {
+                output.innerHTML += `
+                        <tr>
+                            <td>${item.fname}</td>    
+                            <td>${item.lname}</td>    
+                            <td>${item.age}</td>    
+                            <td>${item.gender}</td>
+                            <td>
+                                <button onclick="editebtn(${index})">Edite</button>    
+                                <button onclick="deletebtn(${index})">Delete</button>    
+                            </td>       
+                        </tr>
+                    `;
+
+            });
+        }
+
+        function editebtn(index) {
+            let item = data[index];
+            fname.value = item.fname;
+            lname.value = item.lname;
+            age.value = item.age;
+            gender.value = item.gender;
+            Edite = index;
+            btn.innerText = 'update';
+        }
+
+        function deletebtn(index) {
+            if (confirm('delete')) {
+                data.splice(index, 1);
+                fname.value = lname.value = age.value = gender.value = '';
+                table()
+            }
+        }
+    </script>
+
+</body>
+
+</html>

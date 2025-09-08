@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Calculator</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        #inputbox {
+            width: 100%;
+            height: 60px;
+            border: none;
+            outline: none;
+            background: #f3f3f3;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 24px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        button {
+            flex: 1 1 22%;
+            margin: 5px;
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f1f1f1;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            background-color: #ccc;
+            transform: scale(0.97);
+            box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        button:last-child {
+            background-color: #ff9aa2;
+            color: white;
+        }
+
+        button:last-child:hover {
+            background-color: #ff6f80;
+        }
+
+        @media (max-width: 500px) {
+            #inputbox {
+                font-size: 20px;
+                height: 50px;
+            }
+
+            button {
+                font-size: 16px;
+                height: 45px;
+                flex: 1 1 22%;
+            }
+
+            .main {
+                padding: 15px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            button {
+                font-size: 14px;
+                flex: 1 1 21%;
+                margin: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <input type="text" class="dis1" readonly id="inputbox" />
+        <div class="btns">
+            <button>AC</button>
+            <button>del</button>
+            <button>%</button>
+            <button>/</button>
+        </div>
+        <div class="btns">
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>*</button>
+        </div>
+        <div class="btns">
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>-</button>
+        </div>
+        <div class="btns">
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>+</button>
+        </div>
+        <div class="btns">
+            <button>00</button>
+            <button>0</button>
+            <button>.</button>
+            <button>=</button>
+        </div>
+    </div>
+
+    <script src="Calculator.js"></script>
+</body>
+
+</html>

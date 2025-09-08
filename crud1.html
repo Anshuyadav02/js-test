@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD-1</title>
+</head>
+
+<body>
+    <div>
+        <label for="fname">First Name</label>
+        <input type="text" placeholder="Enter first name" id="fname" required>
+        <p id="msg1"></p>
+
+        <label for="lname">Last Name</label>
+        <input type="text" placeholder="Enter last name" id="lname" required>
+        <p id="msg2"></p>
+
+        <label for="age">Age</label>
+        <input type="number" placeholder="Enter age" id="age" required>
+        <p id="msg3"></p>
+
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+        <p id="msg4"></p>
+
+        <button id="btn">Submit</button>
+
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>First</th>
+                <th>Last</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="output"></tbody>
+    </table>
+
+
+
+    <script>
+        let fname = document.getElementById('fname');
+        let lname = document.getElementById('lname');
+        let age = document.getElementById('age');
+        let gender = document.getElementById('gender');
+        let btn = document.getElementById('btn');
+
+        let msg1 = document.getElementById('msg1');
+        let msg2 = document.getElementById('msg2');
+        let msg3 = document.getElementById('msg3');
+        let msg4 = document.getElementById('msg4');
+
+        let output = document.getElementById('output');
+        let data = [];
+        let Edite = -1;
+
+        btn.addEventListener('click', function () {
+            let obj = {
+                fname: fname.value.trim(),
+                lname: lname.value.trim(),
+                age: age.value.trim(),
+                gender: gender.value
+            }
+
+            if (!obj.fname) {
+                msg1.innerText = "Jaldi bharo!";
+                msg1.style = "color:red; font-size:15px;";
+                fname.focus();
+                return;
+            } else {
+                msg1.innerText = "";
+            }
+
+            if (!obj.lname) {
+                msg2.innerText = "Jaldi bharo!";
+                msg2.style = "color:red; font-size:15px;";
+                lname.focus();
+                return;
+            } else {
+                msg2.innerText = "";
+            }
+
+            if (!obj.age) {
+                msg3.innerText = "Jaldi bharo!";
+                msg3.style = "color:red; font-size:15px;";
+                age.focus();
+                return;
+            } else {
+                msg3.innerText = "";
+            }
+
+            if (!obj.gender) {
+                msg4.innerText = "Jaldi bharo!";
+                msg4.style = "color:red; font-size:15px;";
+                gender.focus();
+                return;
+            } else {
+                msg4.innerText = "";
+            }
+
+            if (Edite === -1) {
+                data.push(obj);
+                alert("Successfully submitted 🙂");
+            } else {
+                data[Edite] = obj;
+                Edite = -1;
+                btn.innerText = "Submit";
+                alert("Successfully updated 🙂");
+            }
+
+            fname.value = "";
+            lname.value = "";
+            age.value = "";
+            gender.value = "";
+
+            table();
+            console.log(data)
+        });
+
+        function table() {
+            output.innerHTML = "";
+            data.forEach((item, index) => {
+                output.innerHTML += `
+                <tr>
+                    <td>${item.fname}</td>
+                    <td>${item.lname}</td>
+                    <td>${item.age}</td>
+                    <td>${item.gender}</td>
+                    <td>
+                        <button onclick="editbtn(${index})">Edite</button> 
+                        <button onclick="deletebtn(${index})">Delete</button>
+                    </td>
+                </tr>
+                `;
+            });
+        }
+
+        editbtn = function (index) {
+            let item = data[index]
+            fname.value = item.fname;
+            lname.value = item.lname;
+            age.value = item.age;
+            gender.value = item.gender;
+            Edite = index;
+            btn.innerText = 'Update';
+        }
+
+        deletebtn = function (index) {
+            if (confirm("aaa")) {
+                data.splice(index, 1);
+                fname.value = "";
+                lname.value = "";
+                age.value = ""
+                gender.value = "";
+                table()
+            }
+        }
+    </script>

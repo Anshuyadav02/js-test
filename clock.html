@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .clock {
+            width: 300px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            color: white;
+            gap: 20px;
+            position: relative;
+
+        }
+
+        .bottom-row {
+            display: flex;
+            gap: 2px;
+        }
+
+        .clock::before {
+            content: '';
+            position: absolute;
+            background: linear-gradient(45deg, blue, orange, green);
+            background-size: 200% 200%;
+            top: -5px;
+            left: -5px;
+            bottom: -5px;
+            right: -5px;
+            z-index: -1;
+            border-radius: 25px;
+            filter: blur(40px);
+            animation: glowing 2s ease infinite;
+        }
+
+        @keyframes glowing {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+
+        }
+
+
+        .hours {
+            font-size: 6rem;
+            font-weight: bold;
+            background: -webkit-linear-gradient(100deg, blue, white);
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+
+        }
+
+        .dot {
+            padding-bottom: 40px;
+            font-size: 30px;
+        }
+
+        .right-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            line-height: 1;
+        }
+
+        .minutes {
+            font-size: 4rem;
+            font-weight: bold;
+            background: -webkit-linear-gradient(100deg, orchid, white);
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+        }
+
+        .bottom-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .seconds {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .period {
+            font-size: 1.2rem;
+            padding-top: 10px;
+
+        }
+
+        @media (max-width: 600px) {
+            .clock {
+                /* flex-direction: column;  */
+                gap: 20px;
+                padding: 0px;
+            }
+
+            .hours {
+                font-size: 4rem;
+            }
+
+            .minutes {
+                font-size: 3rem;
+            }
+
+            .seconds {
+                font-size: 1.5rem;
+            }
+
+            .period {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock">
+        <div id="hours" class="hours">00</div>
+        <div class="dot">:</div>
+        <div class="right-block">
+            <div id="minutes" class="minutes">00</div>
+            <div class="bottom-row">
+                <div id="seconds" class="seconds">00</div>
+                <div id="period" class="period">AM</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function clock() {
+            let hours = document.getElementById('hours');
+            let minutes = document.getElementById('minutes');
+            let seconds = document.getElementById('seconds');
+            let period = document.getElementById('period');
+
+            let h = new Date().getHours();
+            let m = new Date().getMinutes();
+            let s = new Date().getSeconds();
+
+            let anpnm = h >= 12 ? "PM" : "AM";
+
+            if (h > 12) {
+                h = h - 12;
+            }
+
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            hours.innerHTML = h;
+            minutes.innerHTML = m;
+            seconds.innerHTML = s;
+            period.innerHTML = anpnm;
+
+        };
+        setInterval(clock, 1000)
+
+    </script>
+</body>
+
+</html>

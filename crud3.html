@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful CRUD Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cont {
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cont:hover {
+            transform: scale(1.01);
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-card {
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .form-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #444;
+            font-size: 24px;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-column {
+            flex: 1 1 45%;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f8f9ff;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .form-column label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+            color: #555;
+        }
+
+        .form-column input,
+        .form-column select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .form-column input:focus,
+        .form-column select:focus {
+            border-color: #6c5ce7;
+            outline: none;
+            background-color: #eef2ff;
+        }
+
+        #btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        #btn:hover {
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            transform: scale(1.02);
+        }
+
+        .table-container {
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.07);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        th,
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f3ff;
+            color: #333;
+        }
+
+        td button {
+            padding: 6px 12px;
+            margin-right: 6px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        td button:first-child {
+            background-color: #ffa502;
+            color: white;
+        }
+
+        td button:first-child:hover {
+            background-color: #e67e22;
+        }
+
+        td button:last-child {
+            background-color: #ff4757;
+            color: white;
+        }
+
+        td button:last-child:hover {
+            background-color: #e84118;
+        }
+
+        
+
+        @media (max-width: 768px) {
+            .form-grid {
+                flex-direction: column;
+            }
+
+            .form-column {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+
+<body>
+    <div class="cont">
+        <div class="form-card">
+            <h2>Registration Form</h2>
+            <div class="form-grid">
+                <div class="form-column">
+                    <label for="fname">First Name</label>
+                    <input id="fname" type="text" placeholder="Enter first name" required />
+                    <p id="msg1"></p>
+
+                    <label for="lname">Last Name</label>
+                    <input id="lname" type="text" placeholder="Enter last name" required />
+                    <p id="msg2"></p>
+                </div>
+
+                <div class="form-column">
+                    <label for="age">Age</label>
+                    <input id="age" type="number" placeholder="Enter age" min="1" max="100" required />
+                    <p id="msg3"></p>
+
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select-Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <p id="msg4"></p>
+                </div>
+            </div>
+
+            <button id="btn">Submit</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>First</th>
+                        <th>Last</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="output"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let fname = document.getElementById('fname');
+        let lname = document.getElementById('lname');
+        let age = document.getElementById('age');
+        let gender = document.getElementById('gender');
+        let btn = document.getElementById('btn');
+        let output = document.getElementById('output')
+
+        let data = [];
+        let Edite = -1;
+        btn.addEventListener("click", function () {
+
+            const obj = {
+                fname: fname.value.trim(),
+                lname: lname.value.trim(),
+                age: age.value.trim(),
+                gender: gender.value
+            }
+
+            if (Edite === -1) {
+                data.push(obj)
+            } else {
+                data[Edite] = obj;
+                Edite = -1;
+                btn.innerText = 'submit';
+            }
+
+            fname.value = lname.value = age.value = gender.value = '';
+            table();
+        })
+
+        function table() {
+            output.innerHTML = '';
+            data.forEach((item, index) => {
+                output.innerHTML += `
+                    <tr>
+                        <td>${item.fname}</td>    
+                        <td>${item.lname}</td>    
+                        <td>${item.age}</td>    
+                        <td>${item.gender}</td>    
+                        <td>
+                        <button onclick="editbtn(${index})">Edit</button>
+                        <button onclick="deletebtn(${index})">Delete</button>     
+                    </td>
+                    </tr>       
+
+                `;
+
+            });
+        };
+
+        editbtn = function (index) {
+            let item = data[index];
+            fname.value = item.fname;
+            lname.value = item.lname;
+            age.value = item.age;
+            gender.value = item.gender;
+            Edite = index;
+            btn.innerText = 'update';
+
+        };
+
+        deletebtn = function (index) {
+            if (confirm('delete')) {
+                data.splice(index, 1);
+                fname.value = lname.value = age.value = gender.value = '';
+                table()
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
